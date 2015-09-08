@@ -39,7 +39,7 @@ GET /api/v1/artifacts/:id"
 
 ## Post-commit hooks
 
-By repomanager, where valid values are _github_, _stash_, and _buildscripts_.
+By repomanager, where currently supported values are _github_ and _buildscripts_.
 buildscripts is special, and is a hook to force decap to re-clone
 the buildscripts repo to pick up changes.
 
