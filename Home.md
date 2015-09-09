@@ -31,10 +31,10 @@ GET /api/v1/projects/:parent/:library/branches"
 GET /api/v1/builds/:parent/:library
 ```
 
-Stop a currently executing build
+Stop a currently executing build by deleting the backing pod
 
 ```
-DELETE /api/v1/builds/:id   // TODO	
+DELETE /api/v1/builds/:id   
 ```
 
 ## Execute a Build Manually
