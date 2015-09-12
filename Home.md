@@ -13,6 +13,12 @@ GET /
 GET /api/v1/version
 ```
 
+## Teams
+
+```
+GET /api/v1/teams
+```
+
 ## Projects
 
 Supply query parameter _team_ to narrow results to a specific Team
@@ -24,13 +30,13 @@ GET /api/v1/projects
 ## Project Branches
 
 ```
-GET /api/v1/projects/:parent/:library/branches"
+GET /api/v1/projects/:team/:library/branches"
 ```
 
 ## Builds
 
 ```
-GET /api/v1/builds/:parent/:library
+GET /api/v1/builds/:team/:library
 ```
 
 Stop a currently executing build by deleting the backing pod
@@ -42,7 +48,7 @@ DELETE /api/v1/builds/:id
 ## Execute a Build Manually
 
 ```
-POST /api/v1/builds/:parent/:library?branch=b1&branch=b2
+POST /api/v1/builds/:team/:library?branch=b1&branch=b2
 ```
 
 ## Logs
