@@ -15,6 +15,8 @@ GET /api/v1/version
 
 ## Projects
 
+Supply query parameter _team_ to narrow results to a specific Team
+
 ```
 GET /api/v1/projects
 ```
