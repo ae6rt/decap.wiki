@@ -59,6 +59,8 @@ By buildID.  Returns a gzipped console log for this build.
 GET /api/v1/logs/:id
 ```
 
+Set "Accept: text/plain" to get the plain text version of the log.
+
 ## Artifacts
 
 By buildID.  Returns a tar-gzipped set of artifacts for this build.
