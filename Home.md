@@ -69,6 +69,8 @@ By buildID.  Returns a tar-gzipped set of artifacts for this build.
 GET /api/v1/artifacts/:id"
 ```
 
+Set "Accept: text/plain" to get the plain text listing of tar file names.
+
 ## Post-commit hooks
 
 By repomanager, where currently supported values are _github_ and _buildscripts_.
