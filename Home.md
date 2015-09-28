@@ -27,10 +27,12 @@ Supply query parameter _team_ to narrow results to a specific Team
 GET /api/v1/projects
 ```
 
-## Project Branches
+## Project Refs
+
+Get git refs for a project
 
 ```
-GET /api/v1/projects/:team/:library/branches"
+GET /api/v1/projects/:team/:library/refs"
 ```
 
 ## Builds
