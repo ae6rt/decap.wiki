@@ -4,7 +4,7 @@ HTTP Endpoints
 ## Home page
 
 ```
-GET /
+GET /decap
 ```
 
 ## Version
