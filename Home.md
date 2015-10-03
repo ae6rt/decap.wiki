@@ -32,7 +32,7 @@ GET /api/v1/projects
 Get git refs for a project
 
 ```
-GET /api/v1/projects/:team/:library/refs"
+GET /api/v1/projects/:team/:library/refs
 ```
 
 ## Builds
