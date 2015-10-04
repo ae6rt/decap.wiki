@@ -32,13 +32,13 @@ GET /api/v1/projects
 Get git refs for a project
 
 ```
-GET /api/v1/projects/:team/:library/refs
+GET /api/v1/projects/:team/:project/refs
 ```
 
 ## Builds
 
 ```
-GET /api/v1/builds/:team/:library
+GET /api/v1/builds/:team/:project
 ```
 
 Stop a currently executing build by deleting the backing pod
@@ -50,7 +50,7 @@ DELETE /api/v1/builds/:id
 ## Execute a Build Manually
 
 ```
-POST /api/v1/builds/:team/:library?branch=b1&branch=b2
+POST /api/v1/builds/:team/:project?branch=b1&branch=b2
 ```
 
 ## Logs
