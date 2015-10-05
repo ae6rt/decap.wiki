@@ -130,6 +130,16 @@ lockservice   <none>    name=decap   10.247.11.41     2379/TCP
 $ kubectl --namespace=decap-system  get pods
 NAME          READY     STATUS    RESTARTS   AGE
 decap-j9smp   2/2       Running   0          1h
+
+$ kubectl --namespace=decap-system describe rc decap
+Name:		decap
+Namespace:	decap-system
+Image(s):	quay.io/coreos/etcd:v2.1.1,ae6rt/decap:latest
+Selector:	name=decap
+Labels:		name=decap
+Replicas:	1 current / 1 desired
+Pods Status:	1 Running / 0 Waiting / 0 Succeeded / 0 Failed
+No events.
 ```
 
 ## Build the build container
