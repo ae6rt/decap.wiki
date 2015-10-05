@@ -9,10 +9,12 @@ the steps described there to create your AWS decap user, buckets,
 tables, keys, and policies.  
 
 Decap queries Github for Git branch and tag information on your
-projects.  For this, you will need to create a Github app and
-configure the Kubernetes _Secrets_ to use them.  Again, see the
-main Decap [README](https://github.com/ae6rt/decap/blob/master/README.md)
-for how to configure the secrets to use these Github credentials.
+projects.  For this, you will need to create a [Github
+app](https://github.com/settings/applications/new), which yields
+OAuth2 credentials for use in the Decap Kubernetes _Secrets_.  Again,
+see the main Decap
+[README](https://github.com/ae6rt/decap/blob/master/README.md) for
+how to configure the secrets to use these Github credentials.
 
 You can develop Decap without these AWS and Github configurations,
 but you cannot successfully interact with a deployed Decap without
