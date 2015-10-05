@@ -1,6 +1,40 @@
 # Getting started developing Decap
 
-Once you clone the Decap repository, what to do next?
+## Prepare your AWS environment and Github OAuth2 credentials
+
+As outlined in the main Decap
+[README](https://github.com/ae6rt/decap/blob/master/README.md),
+Decap stores build logs and metadata in AWS S3 and DynamoDb.  Follow
+the steps described there to create your AWS decap user, buckets,
+tables, keys, and policies.  You can develop Decap without this AWS
+configuration, but you cannot successfully interact with a deployed
+Decap without them.
+
+Decap queries Github for Git branch and tag information on your
+projects.  For this, you will need to create a Github app and
+configure the Kubernetes _Secrets_ to use them.  Again, see the
+main Decap [README](https://github.com/ae6rt/decap/blob/master/README.md)
+for how to configure the secrets to use these Github credentials.
+
+## Install Go 1.5
+
+Decap was built using Go 1.5.  It should be compatible with Go 1.4,
+but we have not tested this.  If you find it is commpatible with
+Go 1.4, it may evolve at some point to not be so.  We recommend Go
+1.5.
+
+[Install Go 1.5](https://golang.org/dl/), which also installs the
+Linux cross compiler.
+
+## Clone the decap repository
+
+Clone the repository, locating it properly in your Go workspace.
+Adjust the URL as necessary if you forked or are cloning over SSH.
+
+```
+$ cd $GOPATH/src
+$ git clone https://github.com/ae6rt/decap.git github.com/ae6rt/decap
+```
 
 ## Build the webapp
 
@@ -40,8 +74,8 @@ Package Decap in a Docker container
 $ make container
 ```
 
-This creates a container with the Decap binary and static frontend
-content in /static.
+This creates a container with the Decap webapp binary and its
+frontend UI app.
 
 ### Push the container to DockerHub
 
@@ -66,8 +100,9 @@ In the top level directory of the repository there is a script _start-decap.sh_
 set -ux
 
 kubectl create -f k8s-resources/decap-namespaces.yaml
-kubectl --namespace=decap create -f k8s-resources/decap-secrets.yaml
-kubectl --namespace=decap-system create -f k8s-resources/decap-secrets.yaml
+for i in decap decap-system; do
+	kubectl --namespace=$i create -f k8s-resources/decap-secrets.yaml
+done
 kubectl create -f k8s-resources/decap.yaml 
 ```
 
@@ -81,6 +116,16 @@ $ sh start-decap.sh
 ```
 
 ```
+$ kubectl --namespace=decap-system  get rc
+CONTROLLER   CONTAINER(S)   IMAGE(S)                     SELECTOR     REPLICAS
+decap        etcd           quay.io/coreos/etcd:v2.1.1   name=decap   1
+             decap          ae6rt/decap:latest                        
+
+$ kubectl --namespace=decap-system  get se
+NAME          LABELS    SELECTOR     IP(S)            PORT(S)
+decap         <none>    name=decap   10.247.249.222   9090/TCP
+lockservice   <none>    name=decap   10.247.11.41     2379/TCP
+
 $ kubectl --namespace=decap-system  get pods
 NAME          READY     STATUS    RESTARTS   AGE
 decap-j9smp   2/2       Running   0          1h
