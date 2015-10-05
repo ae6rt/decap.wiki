@@ -37,7 +37,7 @@ $ cd $GOPATH/src
 $ git clone https://github.com/ae6rt/decap.git github.com/ae6rt/decap
 ```
 
-## Build the webapp
+## Build and deploy the webapp container
 
 The Decap webapp is the main Kubernetes application that gets
 deployed into the cluster to execute builds.
