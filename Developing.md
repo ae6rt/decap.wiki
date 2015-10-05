@@ -23,7 +23,7 @@ them.
 Decap is a Go 1.5 application.
 
 [Install Go 1.5](https://golang.org/dl/), which also installs the
-Linux cross compiler.
+cross compilers.
 
 ## Clone the decap repository
 
