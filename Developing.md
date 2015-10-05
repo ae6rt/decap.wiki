@@ -140,6 +140,41 @@ Labels:		name=decap
 Replicas:	1 current / 1 desired
 Pods Status:	1 Running / 0 Waiting / 0 Succeeded / 0 Failed
 No events.
+
+$ kubectl --namespace=decap-system describe pod decap-j9smp
+Name:				decap-j9smp
+Namespace:			decap-system
+Image(s):			quay.io/coreos/etcd:v2.1.1,ae6rt/decap:latest
+Node:				10.245.1.3/10.245.1.3
+Labels:				name=decap
+Status:				Running
+Reason:				
+Message:			
+IP:				10.246.1.11
+Replication Controllers:	decap (1/1 replicas created)
+Containers:
+  etcd:
+    Image:	quay.io/coreos/etcd:v2.1.1
+    Limits:
+      cpu:		100m
+      memory:		50Mi
+    State:		Running
+      Started:		Mon, 05 Oct 2015 05:39:18 -0700
+    Ready:		True
+    Restart Count:	0
+  decap:
+    Image:	ae6rt/decap:latest
+    Limits:
+      cpu:		100m
+      memory:		50Mi
+    State:		Running
+      Started:		Mon, 05 Oct 2015 05:39:29 -0700
+    Ready:		True
+    Restart Count:	0
+Conditions:
+  Type		Status
+  Ready 	True 
+No events.
 ```
 
 ## Build the build container
