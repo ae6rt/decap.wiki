@@ -93,6 +93,31 @@ in the file _k8s-resources/decap.yaml_ in the next step on deploying
 the webapp into the cluster.
 
 ```
+      spec:
+        volumes:
+          -
+            name: "decap-credentials"
+            secret:
+              secretName: "decap-credentials"
+        containers: 
+          - 
+            image: "quay.io/coreos/etcd:v2.1.1"
+            args: 
+              - "-listen-client-urls"
+              - "http://0.0.0.0:2379"
+              - "--advertise-client-urls"
+              - "http://127.0.0.1:2379"
+            name: "etcd"
+            resources: 
+              limits: 
+                cpu: "100m"
+                memory: "50Mi"
+          - 
+            image: "ae6rt/decap:latest"   # <<<<<<<<<<<<<<<<<<<<<<<<<<<
+            name: "decap"
+```
+
+```
 $ make push
 ```
 
