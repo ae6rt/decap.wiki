@@ -33,12 +33,6 @@ curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/dec
 curl -i -k -u ${USER}:${PASSWORD} -d "anyvalue" https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/hooks/buildscripts
 ```
 
-### Tail a build pod log
-
-```
-kubectl --namespace=decap logs -f $1 -c build-server
-```
-
 ### Manually execute a build
 
 ```
@@ -96,6 +90,12 @@ where the json input is
 set -ux
 
 kubectl --namespace=decap-system  get --no-headers pods | awk '{if ($3 == "Running") { print "kubectl --namespace=decap-system logs -f " $1 " -c decap" } else { print $3 } }'  | sh
+```
+
+### Tail a build pod log
+
+```
+kubectl --namespace=decap logs -f $1 -c build-server
 ```
 
 ### Redeploy the webapp
