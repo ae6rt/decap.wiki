@@ -80,4 +80,25 @@ where the json input is
 }
 ```
 
+### Tail the webapp container logs
+
+```
+#!/bin/bash
+
+set -ux
+
+kubectl --namespace=decap-system  get --no-headers pods | awk '{if ($3 == "Running") { print "kubectl --namespace=decap-system logs -f " $1 " -c decap" } else { print $3 } }'  | sh
+```
+
+### Redeploy the webapp
+
+```
+#!/bin/bash
+
+set -ux
+
+kubectl  --namespace=decap-system scale --replicas=0 rc decap
+sleep 1
+kubectl  --namespace=decap-system scale --replicas=1 rc decap
+```
 
