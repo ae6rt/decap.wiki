@@ -28,8 +28,6 @@ curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/dec
 ### Reload build-scripts
 
 ```
-set -ux
-
 . commonrc
 
 curl -i -k -u ${USER}:${PASSWORD} -d "anyvalue" https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/hooks/buildscripts
