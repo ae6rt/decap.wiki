@@ -11,9 +11,11 @@ MASTER_IP=10.245.1.2
 ```
 ### Get teams
 
+```
 . commonrc
 
 curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/teams  | jq 
+```
 
 ### Get projects
 
