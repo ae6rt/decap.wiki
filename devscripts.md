@@ -14,7 +14,8 @@ MASTER_IP=10.245.1.2
 We also use [jq](https://github.com/stedolan/jq), which is a JSON
 parser tool that also formats JSON responses.  It has many other
 uses, and is required to create the AWS resources (see the main
-Decap README).  You should be able to install it using _Homebrew_.
+Decap README).  You should be able to install it using
+[Homebrew](http://brew.sh/).
 
 ```
 $ jq --version
