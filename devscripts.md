@@ -1,9 +1,7 @@
 ## Common dev scripts
 
-We source a common file _commonrc_, below, that looks like this.
-Adjust the values per your cluster.
-
-
+In the examples below we source a common file _commonrc_ that looks
+like this.  Adjust the values per your cluster.
 
 ```
 set -ux
