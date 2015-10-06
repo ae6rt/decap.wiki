@@ -1,6 +1,13 @@
 ## Common dev scripts
 
-commonrc looks like this.  Adjust the values per your cluster.
+We source a common file _commonrc_, below, that looks like this.
+Adjust the values per your cluster.
+
+[jq](https://github.com/stedolan/jq), which we use below, is a JSON
+parser tool that we use below to format JSON responses.  It has
+many other uses, and is required to create the AWS resources (see
+the main Decap README).  You should be able to install it using _Homebrew_.
+
 
 ```
 set -ux
@@ -16,7 +23,7 @@ MASTER_IP=10.245.1.2
 
 . commonrc
 
-curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/teams  | jq 
+curl -s  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/teams  | jq .
 ```
 
 ### Get projects
@@ -26,7 +33,7 @@ curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/dec
 
 . commonrc
 
-curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/projects | jq .
+curl -s -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/projects | jq .
 ```
 
 ### Reload build-scripts
@@ -56,7 +63,7 @@ curl -i -k -u ${USER}:${PASSWORD} -X POST https://${MASTER_IP}/api/v1/proxy/name
 
 . commonrc 
 
-curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/builds/ae6rt/dynamodb-lab?since=0 | jq 
+curl -s -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/builds/ae6rt/dynamodb-lab?since=0 | jq .
 ```
 
 ### Get refs on a project
@@ -66,7 +73,7 @@ curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/dec
 
 . commonrc
 
-curl -k -u ${USER}:${PASSWORD} https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/projects/ae6rt/hello-world-java/refs | jq
+curl -s -k -u ${USER}:${PASSWORD} https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/projects/ae6rt/hello-world-java/refs | jq .
 ```
 
 ### Simulate a git-push to induce a build
@@ -180,6 +187,9 @@ now you want to deploy it.  Because the webapp container tag is
 _latest_, and Kubernetes will by default pull any _latest_ container
 when the pod starts, we can simply scale the replication controller
 to 0 replicas of the webapp pod, then back to 1 replicas to redeploy.
+This creates a new decap pod, so any commands for log tailing of
+the pod in your bash history will have to be updated with the new
+pod name.
 
 ```
 #!/bin/bash
