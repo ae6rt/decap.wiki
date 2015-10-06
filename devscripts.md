@@ -3,10 +3,6 @@
 We source a common file _commonrc_, below, that looks like this.
 Adjust the values per your cluster.
 
-[jq](https://github.com/stedolan/jq), which we use below, is a JSON
-parser tool that we use below to format JSON responses.  It has
-many other uses, and is required to create the AWS resources (see
-the main Decap README).  You should be able to install it using _Homebrew_.
 
 
 ```
@@ -16,6 +12,17 @@ USER=vagrant
 PASSWORD=vagrant
 MASTER_IP=10.245.1.2
 ```
+
+We also use [jq](https://github.com/stedolan/jq), which is a JSON
+parser tool that also formats JSON responses.  It has many other
+uses, and is required to create the AWS resources (see the main
+Decap README).  You should be able to install it using _Homebrew_.
+
+```
+$ jq --version
+jq-1.5
+```
+
 ### Get teams
 
 ```
@@ -23,7 +30,7 @@ MASTER_IP=10.245.1.2
 
 . commonrc
 
-curl -s  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/teams  | jq .
+curl -s -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/teams  | jq .
 ```
 
 ### Get projects
