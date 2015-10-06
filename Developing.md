@@ -93,6 +93,7 @@ in the file _k8s-resources/decap.yaml_ in the next step on deploying
 the webapp into the cluster.
 
 ```
+...
       spec:
         volumes:
           -
@@ -115,6 +116,7 @@ the webapp into the cluster.
           - 
             image: "ae6rt/decap:latest"   # <<<<<<<<<<<<<<<<<<<<<<<<<<<
             name: "decap"
+...
 ```
 
 ```
