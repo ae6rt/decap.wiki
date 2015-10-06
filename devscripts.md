@@ -100,6 +100,8 @@ kubectl --namespace=decap logs -f $1 -c build-server
 
 ### Redeploy the webapp
 
+Presumably you have pushed a new webapp container to Dockerhub and now you want to deploy it.  
+
 ```
 #!/bin/bash
 
