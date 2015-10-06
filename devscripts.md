@@ -1,6 +1,6 @@
 ## Common dev scripts
 
-commonrc looks like this
+commonrc looks like this.  Adjust the values per your cluster.
 
 ```
 set -ux
@@ -12,6 +12,8 @@ MASTER_IP=10.245.1.2
 ### Get teams
 
 ```
+#!/bin/bash
+
 . commonrc
 
 curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/teams  | jq 
@@ -20,6 +22,8 @@ curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/dec
 ### Get projects
 
 ```
+#!/bin/bash
+
 . commonrc
 
 curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/projects | jq .
@@ -28,6 +32,8 @@ curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/dec
 ### Reload build-scripts
 
 ```
+#!/bin/bash
+
 . commonrc
 
 curl -i -k -u ${USER}:${PASSWORD} -d "anyvalue" https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/hooks/buildscripts
@@ -36,6 +42,8 @@ curl -i -k -u ${USER}:${PASSWORD} -d "anyvalue" https://${MASTER_IP}/api/v1/prox
 ### Manually execute a build
 
 ```
+#!/bin/bash
+
 . commonrc
 
 curl -i -k -u ${USER}:${PASSWORD} -X POST https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/builds/ae6rt/hello-world-java?branch=master
@@ -44,6 +52,8 @@ curl -i -k -u ${USER}:${PASSWORD} -X POST https://${MASTER_IP}/api/v1/proxy/name
 ### Get builds on a project
 
 ```
+#!/bin/bash
+
 . commonrc 
 
 curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/builds/ae6rt/dynamodb-lab?since=0 | jq 
@@ -52,6 +62,8 @@ curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/dec
 ### Get refs on a project
 
 ```
+#!/bin/bash
+
 . commonrc
 
 curl -k -u ${USER}:${PASSWORD} https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/projects/ae6rt/hello-world-java/refs | jq
@@ -60,12 +72,14 @@ curl -k -u ${USER}:${PASSWORD} https://${MASTER_IP}/api/v1/proxy/namespaces/deca
 ### Simulate a git-push to induce a build
 
 ```
+#!/bin/bash
+
 . commonrc
 
 curl -i -k -u ${USER}:${PASSWORD} --data-binary @github-master.json -H"X-Github-Event: push" https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/hooks/github
 ```
 
-where the json input is
+Adjust the github-master.json input per your needs.  We use 
 
 ```
 {
@@ -92,15 +106,80 @@ set -ux
 kubectl --namespace=decap-system  get --no-headers pods | awk '{if ($3 == "Running") { print "kubectl --namespace=decap-system logs -f " $1 " -c decap" } else { print $3 } }'  | sh
 ```
 
-### Tail a build pod log
+The manual way of doing this is to get the decap pod name, then tail the log
 
 ```
-kubectl --namespace=decap logs -f $1 -c build-server
+$ kubectl --namespace=decap-system  get pods
+NAME          READY     STATUS    RESTARTS   AGE
+decap-0xmhn   2/2       Running   0          13h
+
+$ kubectl --namespace=decap-system logs -f decap-0xmhn -c decap
+2015/10/05 23:17:29 main.go:36: Version: 0.1, Commit: fc620ae, Date: Mon Oct  5 05:36:17 PDT 2015, Go SDK: go version go1.5.1 darwin/amd64
+2015/10/05 23:17:29 k8shelper.go:400: Successfully read secret /etc/secrets/aws-key from the filesystem
+2015/10/05 23:17:29 k8shelper.go:400: Successfully read secret /etc/secrets/aws-secret from the filesystem
+...
+```
+
+### Tail a build pod log
+
+When decap launches a build, it will log the pod name to its log
+
+```
+$ kubectl --namespace=decap-system logs -f decap-0xmhn -c decap
+2015/10/05 23:17:29 main.go:36: Version: 0.1, Commit: fc620ae, Date: Mon Oct  5 05:36:17 PDT 2015, Go SDK: go version go1.5.1 darwin/amd64
+2015/10/05 23:17:29 k8shelper.go:400: Successfully read secret /etc/secrets/aws-key from the filesystem
+2015/10/05 23:17:29 k8shelper.go:400: Successfully read secret /etc/secrets/aws-secret from the filesystem
+...
+2015/10/06 00:39:49 k8shelper.go:227: Acquired lock on build d2951dd5-3c01-466d-a68d-066e89ed8818 with key 61653672742f64796e616d6f64622d6c61622f6d6173746572
+2015/10/06 00:39:49 k8shelper.go:236: Created pod=d2951dd5-3c01-466d-a68d-066e89ed8818
+```
+
+Then tail this build log to watch the build in real time
+
+```
+$ kubectl --namespace=decap logs -f d2951dd5-3c01-466d-a68d-066e89ed8818 -c build-server
++ env
++ sort
+AWS_ACCESS_KEY_ID=thekey
+AWS_DEFAULT_REGION=us-west-1
+AWS_SECRET_ACCESS_KEY=thesecret
+BRANCH_TO_BUILD=master
+BUILD_ID=d2951dd5-3c01-466d-a68d-066e89ed8818
+BUILD_LOCK_KEY=61653672742f64796e616d6f64622d6c61622f6d6173746572
+HOME=/root
+HOSTNAME=d2951dd5-3c01-466d-a68d-066e89ed8818
+KUBERNETES_PORT=tcp://10.247.0.1:443
+KUBERNETES_PORT_443_TCP=tcp://10.247.0.1:443
+KUBERNETES_PORT_443_TCP_ADDR=10.247.0.1
+KUBERNETES_PORT_443_TCP_PORT=443
+KUBERNETES_PORT_443_TCP_PROTO=tcp
+KUBERNETES_SERVICE_HOST=10.247.0.1
+KUBERNETES_SERVICE_PORT=443
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PROJECT_KEY=ae6rt/dynamodb-lab
+PWD=/
+SHLVL=1
+_=/usr/bin/env
++ '[' 0 -eq 0 ']'
++ TAR=archive.tar
++ ARTIFACTS=/build-artifacts
++ WORKSPACE=/home/decap/workspace
++ CONSOLE=/tmp/console.log
+++ date +%s
++ START=1444091997
++ pushd /home/decap/workspace
+/home/decap/workspace /
++ sh /home/decap/buildscripts/decap-build-scripts/ae6rt/dynamodb-lab/build.sh
+...
 ```
 
 ### Redeploy the webapp
 
-Presumably you have pushed a new webapp container to Dockerhub and now you want to deploy it.  
+Presumably you have pushed a new webapp container to Dockerhub and
+now you want to deploy it.  Because the webapp container tag is
+_latest_, and Kubernetes will by default pull any _latest_ container
+when the pod starts, we can simply scale the replication controller
+to 0 replicas of the webapp pod, then back to 1 replicas to redeploy.
 
 ```
 #!/bin/bash
