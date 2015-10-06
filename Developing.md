@@ -87,6 +87,11 @@ Change the account in the Makefile
 DOCKER_USER := yourdockerhubusername
 ```
 
+N.B.  If you change the Dockerhub account name from ae6rt, you must
+also change its associated image for the decap replicationController
+in the file _k8s-resources/decap.yaml_ in the next step on deploying
+the webapp into the cluster.
+
 ```
 $ make push
 ```
