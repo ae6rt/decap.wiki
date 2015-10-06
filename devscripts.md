@@ -47,6 +47,14 @@ kubectl --namespace=decap logs -f $1 -c build-server
 curl -i -k -u ${USER}:${PASSWORD} -X POST https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/builds/ae6rt/hello-world-java?branch=master
 ```
 
+### Get builds on a project
+
+```
+. commonrc 
+
+curl  -u ${USER}:${PASSWORD} -k https://${MASTER_IP}/api/v1/proxy/namespaces/decap-system/services/decap/api/v1/builds/ae6rt/dynamodb-lab?since=0 | jq 
+```
+
 ### Get refs on a project
 
 ```
