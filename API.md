@@ -82,3 +82,19 @@ the buildscripts repo to pick up changes.
 ```
 POST /hooks/:repomanager
 ```
+
+## Shutdown the build queue
+
+```
+POST /api/v1/shutdown/:state
+```
+
+where _:state_ is _open_ or _close_.  The HTTP entity body is ignored.
+
+If _close_, no new builds will be accepted for launching until the state is set to _open_.
+
+To get the current shutdown state
+
+```
+GET /api/v1/shutdown
+```
