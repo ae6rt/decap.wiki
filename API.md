@@ -98,3 +98,11 @@ To get the current shutdown state
 ```
 GET /api/v1/shutdown
 ```
+
+## Toggle logging level
+
+```
+POST /api/v1/loglevel/:level
+```
+
+where _:level_ is _default_ or _debug_.
