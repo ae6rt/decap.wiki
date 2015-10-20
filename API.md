@@ -73,6 +73,19 @@ GET /api/v1/artifacts/:id"
 
 Set "Accept: text/plain" to get the plain text listing of tar file names.
 
+## Deferred builds
+
+``` 
+GET /api/v1/deferred
+```
+
+``` 
+POST /api/v1/deferred?key=keyval
+```
+
+where _keyval_ is the key of the deferred build to clear, and is
+determined from a call to GET /api/v1/deferred.
+
 ## Post-commit hooks
 
 By repomanager, where currently supported values are _github_ and _buildscripts_.
